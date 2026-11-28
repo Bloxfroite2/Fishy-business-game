@@ -1,12 +1,25 @@
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
 const WebSocket = require('ws');
-const wss = new WebSocket.Server({ port: process.env.PORT || 8080 });
 
+const server = http.createServer((req, res) => {
+  const htmlPath = path.join(__dirname, 'index.html');
+  if (fs.existsSync(htmlPath)) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    fs.createReadStream(htmlPath).pipe(res);
+  } else {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Fishy Business Multiplayer Server Online');
+  }
+});
+
+const wss = new WebSocket.Server({ server });
 const players = new Map();
 
 wss.on('connection', (ws) => {
   const id = Math.random().toString(36).substring(2, 9);
   players.set(id, { id, name: 'Angler_' + id.slice(0, 3), x: 1800, face: 1, hx: 1858, hy: 200, lv: 0, hp: 100 });
-
   ws.send(JSON.stringify({ type: 'welcome', id }));
 
   ws.on('message', (raw) => {
@@ -27,10 +40,11 @@ wss.on('connection', (ws) => {
   ws.on('close', () => players.delete(id));
 });
 
-// Broadcast all player positions 20 times per second
 setInterval(() => {
   const snapshot = JSON.stringify({ type: 'world', players: Array.from(players.values()) });
   wss.clients.forEach((c) => { if (c.readyState === WebSocket.OPEN) c.send(snapshot); });
 }, 50);
 
-console.log('Fishy Business Multiplayer Server running on port', process.env.PORT || 8080);
+server.listen(process.env.PORT || 8080, () => {
+  console.log('Fishy Business Server listening on port', process.env.PORT || 8080);
+});
