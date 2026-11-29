@@ -70,3 +70,20 @@ Sail across **20 increasingly dangerous islands**—from the bright turquoise wa
 - **Backend / Multiplayer:** Node.js, `ws` (WebSockets)
 - **Hosting & Packaging:** Render, Debian `dpkg-deb`, AppImage
 - 
+## 🍎 macOS & 🪟 Windows Desktop Downloads
+
+Download the latest release `.zip` for your platform from the **Releases** tab:
+
+### 🪟 Windows (`Fishy-Business-v4-Windows.zip`)
+1. Right-click `Fishy-Business-v4-Windows.zip` and choose **Extract All** (keep `Fishy-Business.exe` and `resources.neu` in the same folder).
+2. Double-click **`Fishy-Business.exe`** to play. *(If Windows SmartScreen appears, click **More info > Run anyway**.)*
+
+### 🍎 macOS (`Fishy-Business-v4-macOS.zip`)
+1. Double-click `Fishy-Business-v4-macOS.zip` to extract **`Fishy Business.app`**.
+2. Because the app is not signed with an Apple Developer certificate, macOS Gatekeeper may block it on first launch. Open **Terminal** (`⌘ + Space` → `Terminal`) and run:
+   ```bash
+   xattr -cr ~/Downloads/"Fishy Business.app"
+   chmod +x ~/Downloads/"Fishy Business.app"/Contents/MacOS/Fishy-Business
+   codesign --force --deep --sign - ~/Downloads/"Fishy Business.app"
+   ```
+3. Double-click **`Fishy Business.app`** to launch—or play instantly in Safari/Chrome with zero setup at [https://onrender.com](https://onrender.com).
